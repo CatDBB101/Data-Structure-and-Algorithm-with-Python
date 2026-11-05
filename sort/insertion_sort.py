@@ -1,5 +1,3 @@
-from create_arr import create_arr
- 
 def insertion_sort(arr, ascending=True):
     n = len(arr)
  
@@ -20,6 +18,10 @@ def insertion_sort(arr, ascending=True):
     return arr
 
 if __name__ == "__main__":
+    import sys
+    sys.path.append("../utils")
+    from create_arr import create_arr
+
     n = 10
     arr = create_arr(n)
     _arr = insertion_sort(arr.copy(), ascending=True)

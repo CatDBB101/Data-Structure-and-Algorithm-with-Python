@@ -1,4 +1,3 @@
-from create_arr import create_arr
 import math
  
 def merge_sort(arr, ascending=True):
@@ -49,6 +48,10 @@ def merge_sort(arr, ascending=True):
         return new
  
 if __name__ == "__main__":
+    import sys
+    sys.path.append("../utils")
+    from create_arr import create_arr
+
     n = 6
     arr = create_arr(n)
     _arr = merge_sort(arr.copy(), ascending=True)
