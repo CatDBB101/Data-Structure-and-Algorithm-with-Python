@@ -1,31 +1,18 @@
 def selection_sort(arr, ascending=True):
     n = len(arr)
-   
-    f = 0
-   
-    for _ in range(n):
-        m = arr[f]
+    if n <= 1:
+        return arr
+
+    for f in range(n - 1):
         mi = f
- 
-        for i in range(f, n):
-            num = arr[i]
- 
-            if ascending:
-                if num < m:
-                    m = num
-                    mi = i
-            else:
-                if num > m:
-                    m = num
-                    mi = i
- 
-            # print(arr, f, i, num, m, mi)
- 
-        arr[f], arr[mi] = m, arr[f]        
-        f += 1
- 
-        # print(f"done {_ + 1}")
- 
+        for i in range(f + 1, n):
+            is_better = (arr[i] < arr[mi]) if ascending else (arr[i] > arr[mi])
+            if is_better:
+                mi = i
+
+        if mi != f:
+            arr[f], arr[mi] = arr[mi], arr[f]
+
     return arr
  
 if __name__ == "__main__":

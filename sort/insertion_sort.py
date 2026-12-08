@@ -1,20 +1,13 @@
 def insertion_sort(arr, ascending=True):
     n = len(arr)
- 
-    for _ in range(n):
-        for i in range(_, 0, -1):
-            c = arr[i]
-            p = arr[i-1]
- 
-            # print(i, c, p)
- 
-            if ascending and p > c:
-                arr[i], arr[i-1] = arr[i-1], arr[i]
-            if not ascending and p < c:
-                arr[i], arr[i-1] = arr[i-1], arr[i]
- 
-        # print(f"done {_}")
-   
+
+    for start in range(1, n):
+        for i in range(start, 0, -1):
+            should_swap = (arr[i - 1] > arr[i]) if ascending else (arr[i - 1] < arr[i])
+            if not should_swap:
+                break
+            arr[i], arr[i - 1] = arr[i - 1], arr[i]
+
     return arr
 
 if __name__ == "__main__":
